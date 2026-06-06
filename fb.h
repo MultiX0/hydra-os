@@ -62,4 +62,6 @@ void fb_putc(char c);
  */
 void fb_puts(char *str);
 
+void fb_write_cell(unsigned int i, char c, unsigned char fg, unsigned char bg);
+
 #endif /* INCLUDE_FB_H */

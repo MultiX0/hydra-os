@@ -1,6 +1,7 @@
 #include "snake.h"
 #include "fb.h"
 #include "keyboard.h"
+#include "types.h"
 
 #define GAME_WIDTH 40
 #define GAME_HEIGHT 20
@@ -48,50 +49,14 @@ void srand(unsigned int s) {
 void delay(unsigned int count) {
     volatile unsigned int i, j;
     for (i = 0; i < count; i++) {
-        for (j = 0; j < 10000; j++) {
+        for (j = 0; j < 1000000; j++) {
             /* Just waste time */
         }
     }
 }
 
 /* Integer to string conversion */
-void int_to_str(int num, char *str) {
-    int i = 0;
-    int is_negative = 0;
-    
-    if (num == 0) {
-        str[0] = '0';
-        str[1] = '\0';
-        return;
-    }
-    
-    if (num < 0) {
-        is_negative = 1;
-        num = -num;
-    }
-    
-    while (num > 0) {
-        str[i++] = '0' + (num % 10);
-        num /= 10;
-    }
-    
-    if (is_negative) {
-        str[i++] = '-';
-    }
-    
-    str[i] = '\0';
-    
-    /* Reverse the string */
-    int start = 0;
-    int end = i - 1;
-    while (start < end) {
-        char temp = str[start];
-        str[start] = str[end];
-        str[end] = temp;
-        start++;
-        end--;
-    }
-}
+
 
 /* Draw a character at a specific position */
 void draw_at(int x, int y, char c) {

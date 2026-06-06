@@ -3,27 +3,15 @@
 #include "keyboard.h"
 #include "serial.h"
 #include "snake.h"
+#include "notepad.h"
+#include "types.h"
+#include "vars.h"
+#include "switch.h"
 
 #define COMMAND_BUFFER_SIZE 256
 
 static char command_buffer[COMMAND_BUFFER_SIZE];
 static unsigned int buffer_index = 0;
-
-/** strcmp:
- *  Simple string comparison function
- *
- *  @param s1  First string
- *  @param s2  Second string
- *  @return    0 if equal, non-zero otherwise
- */
-int strcmp(const char *s1, const char *s2)
-{
-    while (*s1 && (*s1 == *s2)) {
-        s1++;
-        s2++;
-    }
-    return *(unsigned char *)s1 - *(unsigned char *)s2;
-}
 
 /** shell_clear_command:
  *  Clears the screen
@@ -53,10 +41,25 @@ void shell_help_command(void)
  */
 void shell_echo_command(char *args)
 {
-    fb_puts(args);
-    fb_puts("\n");
-}
+    if (str_startswith(args, "4"))
+    {
+        char *name = args + 1; // تخطي 4
 
+        char *value = getvar(name);
+
+        if (value)
+            fb_puts(value);
+        else
+            fb_puts("Variable not found");
+
+        fb_puts("\n");
+    }
+    else
+    {
+        fb_puts(args);
+        fb_puts("\n");
+    }
+}
 /** shell_about_command:
  *  Displays information about the OS
  */
@@ -114,16 +117,23 @@ void shell_execute_command(void)
     }
     
     /* Execute command */
-    if (strcmp(cmd, "help") == 0) {
+    if (strncmp(cmd, "help",4) == 0) {
         shell_help_command();
-    } else if (strcmp(cmd, "clear") == 0) {
+    } else if (strncmp(cmd, "clear",5) == 0) {
         shell_clear_command();
-    } else if (strcmp(cmd, "echo") == 0) {
+    } else if (strncmp(cmd, "echo",4) == 0) {
         shell_echo_command(args);
-    } else if (strcmp(cmd, "about") == 0) {
+    } else if (strncmp(cmd, "about",5) == 0) {
         shell_about_command();
-    } else if (strcmp(cmd, "play") == 0) {
+    } else if (strncmp(cmd, "play",4) == 0) {
         shell_play_command();
+    } else if (strncmp(cmd, "switch",6) == 0) {
+        switchRM();
+    } else if (strncmp(cmd, "set",3) == 0) {
+        char **parts = strsplit(args,"=");
+        setvar(parts[0],parts[1]);
+    } else if (strncmp(cmd, "notepad",7) == 0) {
+        notepad();
     } else {
         fb_puts("Unknown command: ");
         fb_puts(cmd);

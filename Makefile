@@ -1,4 +1,4 @@
-OBJECTS = loader.o kmain.o io.o fb.o serial.o gdt.o gdt_s.o idt.o idt_s.o keyboard.o shell.o snake.o
+OBJECTS = loader.o kmain.o io.o fb.o serial.o gdt.o gdt_s.o idt.o idt_s.o keyboard.o shell.o snake.o notepad.o vars.o string.o switch.o
 CC = gcc
 CFLAGS = -m32 -nostdlib -nostdinc -fno-builtin -fno-stack-protector \
          -nostartfiles -nodefaultlibs -Wall -Wextra -Werror -c
@@ -13,19 +13,10 @@ kernel.elf: $(OBJECTS)
 
 hydra.iso: kernel.elf
 	cp kernel.elf iso/boot/kernel.elf
-	genisoimage -R \
-	            -b boot/grub/stage2_eltorito \
-	            -no-emul-boot \
-	            -boot-load-size 4 \
-	            -A os \
-	            -input-charset utf8 \
-	            -quiet \
-	            -boot-info-table \
-	            -o hydra.iso \
-	            iso
+	grub-mkrescue -o hydra.iso iso
 
 run: hydra.iso
-	bochs -f bochsrc.txt -q
+	qemu-system-i386 -cdrom hydra.iso -serial file:com1.out -m 1G -display sdl
 
 gdt_s.o: gdt_asm.s
 	$(AS) $(ASFLAGS) $< -o $@
