@@ -16,6 +16,8 @@ hydra.iso: kernel.elf
 	grub-mkrescue -o hydra.iso iso
 
 run: hydra.iso
+	rm com1.out
+	touch com1.out
 	qemu-system-i386 -cdrom hydra.iso -serial file:com1.out -m 1G -display sdl
 
 gdt_s.o: gdt_asm.s
