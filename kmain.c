@@ -32,7 +32,7 @@ int kmain(void)
     /*Initialize and run shell*/
     shell_init();
     serial_write("Shell started\n", 14);
-    
+    serial_write("INT | TYPE\n",11);
     /*Main loop*/
     
     while (1) {

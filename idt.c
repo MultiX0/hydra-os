@@ -168,7 +168,6 @@ void idt_install(void)
  */
 void interrupt_handler_main(unsigned int *regs)
 {
-    serial_write("INT!\n", 5);
     
     // Stack layout when we get here:
     // regs points to the top of the stack after we pushed esp
@@ -184,21 +183,24 @@ void interrupt_handler_main(unsigned int *regs)
     
     // Skip: gs(0), fs(1), es(2), ds(3), and 8 pusha registers = 12 total
     unsigned int interrupt = stack_ptr[12];  // interrupt number
-    
-    serial_write("INT NUM: ", 9);
+
     char buf[10];
-    buf[0] = '0' + (interrupt / 10);
-    buf[1] = '0' + (interrupt % 10);
-    serial_write(buf, 2);
-    serial_write("\n", 1);
+    buf[0] = '0';
+    buf[1] = 'x';
+    buf[2] = '0' + (interrupt / 16);
+    buf[3] = '0' + (interrupt % 16);
+
+    serial_write(buf, 4);
+    serial_write("|", 1);
     
     /* Handle keyboard interrupt */
     if (interrupt == 33) {  // 33 = 0x21 in decimal
-        serial_write("KBD!\n", 5);
+        serial_write("KBD\n", 4);
         unsigned char scan_code = read_scan_code();
         keyboard_handle_interrupt(scan_code);
         pic_acknowledge(interrupt);
-    } else {
+    } else if (interrupt == 32) {
+        serial_write("PIC main\n", 9);
         pic_acknowledge(interrupt);
     }
 }

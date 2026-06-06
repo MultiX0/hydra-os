@@ -11,14 +11,22 @@ all: kernel.elf
 kernel.elf: $(OBJECTS)
 	ld $(LDFLAGS) $(OBJECTS) -o kernel.elf
 
-hydra.iso: kernel.elf
-	cp kernel.elf iso/boot/kernel.elf
-	grub-mkrescue -o hydra.iso iso
-
-run: hydra.iso
+hydra.img: kernel.elf
+	sudo mount /dev/sdc1 mnt
+	sudo mkdir -p mnt/boot/grub
+	sudo cp kernel.elf mnt/boot/kernel.elf
+	sudo cp grub.cfg mnt/boot/grub/grub.cfg
+	sudo grub-install \
+    --target=i386-pc \
+    --boot-directory=mnt/boot \
+    /dev/sdc
+	sudo umount mnt
+	sync
+run: hydra.img
 	rm com1.out
 	touch com1.out
-	qemu-system-i386 -cdrom hydra.iso -serial file:com1.out -m 1G -display sdl
+	sudo qemu-system-i386 -hda /dev/sdc -serial file:com1.out -m 1G -display sdl
+	sudo umount mnt
 
 gdt_s.o: gdt_asm.s
 	$(AS) $(ASFLAGS) $< -o $@
@@ -33,4 +41,4 @@ idt_s.o: idt_asm.s
 	$(AS) $(ASFLAGS) $< -o $@
 
 clean:
-	rm -rf *.o kernel.elf hydra.iso
+	rm -rf *.o kernel.elf hydra.img
