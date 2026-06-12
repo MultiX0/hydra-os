@@ -41,3 +41,7 @@ char *getvar(char *name)
 
     return 0;
 }
+void vars_init(int start, int end) {
+    start = start;
+    end = end;
+}

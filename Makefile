@@ -12,21 +12,26 @@ kernel.elf: $(OBJECTS)
 	ld $(LDFLAGS) $(OBJECTS) -o kernel.elf
 
 hydra.img: kernel.elf
-	sudo mount /dev/sdc1 mnt
-	sudo mkdir -p mnt/boot/grub
-	sudo cp kernel.elf mnt/boot/kernel.elf
-	sudo cp grub.cfg mnt/boot/grub/grub.cfg
+	@echo "Select a drive:" ; \
+	read litter ; \
+	echo "Select a Partition:" ; \
+	read number ; \
+	sudo mount /dev/sd$$litter$$number mnt ; \
+	sudo mkdir -p mnt/boot/grub ; \
+	sudo cp kernel.elf mnt/boot/kernel.elf ; \
+	sudo cp grub.cfg mnt/boot/grub/grub.cfg ; \
 	sudo grub-install \
     --target=i386-pc \
     --boot-directory=mnt/boot \
-    /dev/sdc
-	sudo umount mnt
+    /dev/sd$$litter ; \
+	sudo umount mnt ; \
 	sync
 run: hydra.img
-	rm com1.out
-	touch com1.out
-	sudo qemu-system-i386 -hda /dev/sdc -serial file:com1.out -m 1G -display sdl
-	sudo umount mnt
+	@echo "Select a drive:" ; \
+	read litter ; \
+	rm com1.out ; \
+	touch com1.out ; \
+	sudo qemu-system-i386 -hda /dev/sd$$litter -serial file:com1.out -m 1G -display sdl
 
 gdt_s.o: gdt_asm.s
 	$(AS) $(ASFLAGS) $< -o $@

@@ -14,11 +14,61 @@ typedef struct {
     char c;
 } point;
 point a;
+char *FB = (char *)0x000B8000;
+char c;
 void move_cursor(signed short pos) {
     outb(FB_COMMAND_PORT, FB_HIGH_BYTE_COMMAND);
     outb(FB_DATA_PORT, ((pos >> 8) & 0x00FF));
     outb(FB_COMMAND_PORT, FB_LOW_BYTE_COMMAND);
     outb(FB_DATA_PORT, pos & 0x00FF);
+}
+int minesweeper() {
+    point a;
+    a.x = 36;
+    a.y = 1;
+    a.c = '\0';
+    a.fg = 0;
+    a.bg = 15;
+    int running = 1;
+    char c;
+    int last_x;
+    int last_y;
+    while (running) {
+        c = keyboard_get_char();
+        FB[a.y * 160 + a.x * 2] = a.c;
+        FB[a.y * 160 + a.x * 2 + 1] = ((a.bg & 0x0F) << 4) | (a.fg & 0x0F);
+        last_x = a.x;
+        last_y = a.y;
+        switch (c) {
+            case 'w':
+                if (a.y > 1) {
+                    a.y--;
+                }
+                break;
+            case 'a':
+                if (a.x > 1) {
+                    a.x--;
+                }
+                break;
+            case 's':
+                if (a.y < 25) {
+                    a.y++;
+                }
+                break;
+            case 'd':
+                if (a.x < 80) {
+                    a.x++;
+                }
+                break;
+            case 27:
+                running = 0;
+            default:
+                continue;
+        }
+        FB[last_y * 160 + last_x * 2] = 0x20;
+        FB[last_y * 160 + last_x * 2 + 1] = 0x0F;
+    }
+    return 0;
 }
 int notepad() {
     a.x = 0;
@@ -49,8 +99,6 @@ int notepad() {
             fb_write_cell(62,'d',0,15);
         }
     }
-    char *FB = (char *)0x000B8000;
-    char c;
     int running = 1;
     while (running) {
         c = keyboard_get_char();
@@ -74,7 +122,7 @@ int notepad() {
                 }
             break;
             case 'w':
-            move_cursor(80);
+            minesweeper();
             break;
             case 0: continue;
             default:
@@ -85,5 +133,6 @@ int notepad() {
             move_cursor( 80 * a.y + a.x);
         }
     }
+    fb_puts("Alintosh Notepad v1.0.0a\n");
     return 0;
 }

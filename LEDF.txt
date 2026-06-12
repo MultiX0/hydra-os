@@ -1,0 +1,28 @@
+Long Edit Message File (LEMF) 
+
+File that if you edited the project but these edits have a long message , You can type your message here instead of EDITMSG file,
+But there are roles about this , It is:
+1- Type your username that shows by white color in your profile , then space.
+2- After that , Type "msg" , then space
+3- Finally , Type number of the your edit message , then ":" without space before it.
+The syntax should be like this:
+
+<username> msg <number_of_the_your_edit_message>:
+Message you want to type it.
+endmsg
+
+Alintosh msg 1:
+Variables Table (VT)
+Variables Table (VT) is a IVT-like but in Protected mode with Variables instead of Interrupts.
+VT should be like this:
+ _______________________
+| name | value | address|
+| x    | 4     | 0x1000 |
+|      |       | ...    |
+|      |       | 0xFFFF |
+|______|_______|________|
+
+> set x=4
+> echo 4x
+4
+endmsg

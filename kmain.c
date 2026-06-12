@@ -5,6 +5,7 @@
 #include "shell.h"
 int kmain(void)
 {
+    
     /* Configure serial port */
     serial_configure_baud_rate(SERIAL_COM1_BASE, 3);
     serial_configure_line(SERIAL_COM1_BASE);
@@ -13,7 +14,7 @@ int kmain(void)
     /*Write to serial*/ 
     serial_write("Kernel starting...\n", 19);
     
-    /*Set up GDT*/ 
+    /*Set up GDT*/
     gdt_install();
     serial_write("GDT installed\n", 14);
     
