@@ -195,7 +195,7 @@ void interrupt_handler_main(unsigned int *regs)
     
     /* Handle keyboard interrupt */
     if (interrupt == 33) {  // 33 = 0x21 in decimal
-        serial_write("KBD\n", 4);
+        serial_write("KBD[", 4);
         unsigned char scan_code = read_scan_code();
         keyboard_handle_interrupt(scan_code);
         pic_acknowledge(interrupt);

@@ -3,6 +3,7 @@
 #include "idt.h"
 #include "keyboard.h"
 #include "shell.h"
+#include "heap.h"
 int kmain(void)
 {
     
@@ -30,6 +31,10 @@ int kmain(void)
     __asm__ ("sti");
     serial_write("Interrupts enabled\n", 19);
     
+    heap_init();
+    serial_write("heap initialized\n", 17);
+    test_heap();
+
     /*Initialize and run shell*/
     shell_init();
     serial_write("Shell started\n", 14);

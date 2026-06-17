@@ -29,16 +29,17 @@ void keyboard_handle_interrupt(unsigned char scan_code)
 {
     serial_write("SCAN: ", 6);
     serial_write((char*)&scan_code, 1);
-    serial_write("\n", 1);
     
     /* Only handle key presses (scan codes < 0x80) */
     if (scan_code < 0x80) {
         if (scan_code < sizeof(scan_code_to_ascii)) {
             last_char = scan_code_to_ascii[scan_code];
-            serial_write("ASCII: ", 7);
+            serial_write(",ASCII: ", 8);
             serial_write(&last_char, 1);
-            serial_write("\n", 1);
+            serial_write("]\n", 2);
         }
+    } else {
+        serial_write("]\n", 2);
     }
 }
 /** keyboard_get_char:

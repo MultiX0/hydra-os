@@ -6,6 +6,7 @@
 #include "notepad.h"
 #include "types.h"
 #include "vars.h"
+#include "switch.h"
 
 #define COMMAND_BUFFER_SIZE 256
 
@@ -99,6 +100,9 @@ void shell_play_command(void)
 /** shell_execute_command:
  *  Executes a command
  */
+
+void shell_execute_command_from_file(void) {}
+
 void shell_execute_command(void)
 {
     /* Null-terminate the command */
@@ -133,6 +137,10 @@ void shell_execute_command(void)
         setvar(parts[0],parts[1]);
     } else if (strncmp(argv[0], "notepad",7) == 0) {
         notepad();
+    } else if (strncmp(argv[0], "switch",6) == 0) {
+        beep(1000);
+    } else if (strncmp(argv[0], "start",5) == 0) {
+        shell_execute_command_from_file();
     } else {
         fb_puts("Unknown command: ");
         fb_puts(argv[0]);

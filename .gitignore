@@ -1,4 +1,3 @@
 *.o
 kernel.elf
-hydra.iso
-com1.out
+hydra.img

@@ -22,53 +22,9 @@ void move_cursor(signed short pos) {
     outb(FB_COMMAND_PORT, FB_LOW_BYTE_COMMAND);
     outb(FB_DATA_PORT, pos & 0x00FF);
 }
-int minesweeper() {
-    point a;
-    a.x = 36;
-    a.y = 1;
-    a.c = '\0';
-    a.fg = 0;
-    a.bg = 15;
-    int running = 1;
-    char c;
-    int last_x;
-    int last_y;
-    while (running) {
-        c = keyboard_get_char();
-        FB[a.y * 160 + a.x * 2] = a.c;
-        FB[a.y * 160 + a.x * 2 + 1] = ((a.bg & 0x0F) << 4) | (a.fg & 0x0F);
-        last_x = a.x;
-        last_y = a.y;
-        switch (c) {
-            case 'w':
-                if (a.y > 1) {
-                    a.y--;
-                }
-                break;
-            case 'a':
-                if (a.x > 1) {
-                    a.x--;
-                }
-                break;
-            case 's':
-                if (a.y < 25) {
-                    a.y++;
-                }
-                break;
-            case 'd':
-                if (a.x < 80) {
-                    a.x++;
-                }
-                break;
-            case 27:
-                running = 0;
-            default:
-                continue;
-        }
-        FB[last_y * 160 + last_x * 2] = 0x20;
-        FB[last_y * 160 + last_x * 2 + 1] = 0x0F;
-    }
-    return 0;
+int lightsoff(void)
+{
+   return 0; 
 }
 int notepad() {
     a.x = 0;
@@ -122,7 +78,7 @@ int notepad() {
                 }
             break;
             case 'w':
-            minesweeper();
+            lightsoff();
             break;
             case 0: continue;
             default:

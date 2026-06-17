@@ -15,12 +15,12 @@ Alintosh msg 1:
 Variables Table (VT)
 Variables Table (VT) is a IVT-like but in Protected mode with Variables instead of Interrupts.
 VT should be like this:
- _______________________
-| name | value | address|
-| x    | 4     | 0x1000 |
-|      |       | ...    |
-|      |       | 0xFFFF |
-|______|_______|________|
+ ______________
+| name | value |
+| x    | 4     |
+|      |       |
+|      |       |
+|______|_______|
 
 > set x=4
 > echo 4x
