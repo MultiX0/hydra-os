@@ -1,4 +1,4 @@
-# Hydra OS 🐍
+# Hydra OS (Version 1.1.0a) 🐍
 
 A minimal x86 operating system built from scratch, featuring a custom bootloader pipeline, protected mode initialization, keyboard and framebuffer drivers, interrupt handling, and a built‑in Snake game.
 
@@ -24,6 +24,8 @@ Hydra OS is a monolithic kernel written in x86 Assembly and C. It implements the
 * PIC remapping and interrupt handling
 * A minimal interactive shell
 * Embedded Snake game rendered directly through the framebuffer
+* Embedded notepad (GNU nano-like)
+* Embedded lightsoff game
 
 ---
 
@@ -58,6 +60,8 @@ A simple terminal that supports:
 * `echo` – print text
 * `about` – kernel/build information
 * `play` – launch Snake game
+* `notepad` - simple notepad
+* `switch` - simple assembly program
 
 ### Snake Game
 
@@ -91,8 +95,6 @@ shell.c / shell.h        # Minimal interactive shell
 snake.c / snake.h        # Snake game implementation
 
 images/                  # Repository images (banner, assets)
-iso/                     # Generated bootable ISO structure
-iso/boot/grub/           # GRUB menu configuration (menu.lst)
 
 Makefile                 # Build rules for compiling kernel & ISO
 bochsrc.txt              # Bochs emulator configuration
@@ -112,6 +114,7 @@ com1.out                 # Serial console output logs
 * GRUB tools
 * xorriso
 * Bochs (recommended for testing)
+* Qemu (recommended for global testing)
 
 ### Build
 
@@ -119,13 +122,13 @@ com1.out                 # Serial console output logs
 make
 ```
 
-### Run in Bochs
+### Run in Qemu
 
 ```
 make run
 ```
 
-A bootable ISO file (`hydra.iso`) will be generated automatically.
+A bootable IMG file (`hydra.img`) will be generated automatically.
 
 ---
 

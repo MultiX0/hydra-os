@@ -3,356 +3,286 @@ GDT installed
 IDT installed
 Keyboard initialized
 Interrupts enabled
+Heap initialized
+heap initialized
+Heap test done
 Shell started
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: œ
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: #
-ASCII: h
-GOT CHAR: h
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: £
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: 
-ASCII: e
-GOT CHAR: e
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: ’
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: &
-ASCII: l
-GOT CHAR: l
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: 
-ASCII: p
-GOT CHAR: p
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: ¦
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: ™
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: 
-ASCII: 
+INT | TYPE
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[GOT CHAR: n
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[GOT CHAR: o
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[GOT CHAR: t
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x21|KBD[GOT CHAR: e
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[GOT CHAR: p
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x21|KBD[GOT CHAR: a
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[GOT CHAR: d
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x21|KBD[GOT CHAR: 
 
-GOT CHAR: 
-
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: œ
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 32
-INT!
-INT NUM: 33
-KBD!
-SCAN: à
-INT!
-INT NUM: 33
-KBD!
-SCAN: [
-INT!
-INT NUM: 32
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x20|PIC main
+0x21|KBD[

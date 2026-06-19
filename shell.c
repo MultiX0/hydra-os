@@ -3,27 +3,15 @@
 #include "keyboard.h"
 #include "serial.h"
 #include "snake.h"
+#include "notepad.h"
+#include "types.h"
+#include "vars.h"
+#include "switch.h"
 
 #define COMMAND_BUFFER_SIZE 256
 
 static char command_buffer[COMMAND_BUFFER_SIZE];
 static unsigned int buffer_index = 0;
-
-/** strcmp:
- *  Simple string comparison function
- *
- *  @param s1  First string
- *  @param s2  Second string
- *  @return    0 if equal, non-zero otherwise
- */
-int strcmp(const char *s1, const char *s2)
-{
-    while (*s1 && (*s1 == *s2)) {
-        s1++;
-        s2++;
-    }
-    return *(unsigned char *)s1 - *(unsigned char *)s2;
-}
 
 /** shell_clear_command:
  *  Clears the screen
@@ -51,12 +39,36 @@ void shell_help_command(void)
  *
  *  @param args  The arguments to echo
  */
-void shell_echo_command(char *args)
+void shell_echo_command(char **args)
 {
-    fb_puts(args);
-    fb_puts("\n");
-}
+    if (str_startswith(args[0], "4"))
+    {
+        char *name = args[0] + 1; // تخطي 4
 
+        char *value = getvar(name);
+
+        if (value)
+            fb_puts(value);
+        else
+            fb_puts("Variable not found");
+
+        fb_puts("\n");
+    }
+    else
+    {
+        int i = 0;
+        while (args[i] != 0) {
+            i++;
+        }
+        
+        for (i = i; i > 0; i--) {
+            fb_puts(args[i]);
+            fb_puts(" ");
+        }
+
+        fb_puts("\n");
+    }
+}
 /** shell_about_command:
  *  Displays information about the OS
  */
@@ -88,6 +100,9 @@ void shell_play_command(void)
 /** shell_execute_command:
  *  Executes a command
  */
+
+void shell_execute_command_from_file(void) {}
+
 void shell_execute_command(void)
 {
     /* Null-terminate the command */
@@ -100,33 +115,35 @@ void shell_execute_command(void)
     }
     
     /* Parse command and arguments */
-    char *cmd = command_buffer;
-    char *args = command_buffer;
-    
-    /* Find first space to separate command from arguments */
-    while (*args && *args != ' ') {
-        args++;
-    }
-    
-    if (*args == ' ') {
-        *args = '\0';
-        args++;
+    char **argv = strsplit(command_buffer," ");
+    int argc = 0;
+    while (argv[argc] != 0) {
+        argc++;
     }
     
     /* Execute command */
-    if (strcmp(cmd, "help") == 0) {
+    if (strncmp(argv[0], "help",4) == 0) {
         shell_help_command();
-    } else if (strcmp(cmd, "clear") == 0) {
+    } else if (strncmp(argv[0], "clear",5) == 0) {
         shell_clear_command();
-    } else if (strcmp(cmd, "echo") == 0) {
-        shell_echo_command(args);
-    } else if (strcmp(cmd, "about") == 0) {
+    } else if (strncmp(argv[0], "echo",4) == 0) {
+        shell_echo_command(argv);
+    } else if (strncmp(argv[0], "about",5) == 0) {
         shell_about_command();
-    } else if (strcmp(cmd, "play") == 0) {
+    } else if (strncmp(argv[0], "play",4) == 0) {
         shell_play_command();
+    } else if (strncmp(argv[0], "set",3) == 0) {
+        char **parts = strsplit(argv[1],"=");
+        setvar(parts[0],parts[1]);
+    } else if (strncmp(argv[0], "notepad",7) == 0) {
+        notepad();
+    } else if (strncmp(argv[0], "switch",6) == 0) {
+        beep(1000);
+    } else if (strncmp(argv[0], "start",5) == 0) {
+        shell_execute_command_from_file();
     } else {
         fb_puts("Unknown command: ");
-        fb_puts(cmd);
+        fb_puts(argv[0]);
         fb_puts("\nType 'help' for available commands.\n");
     }
     
@@ -142,6 +159,38 @@ void shell_init(void)
 {
     buffer_index = 0;
     fb_clear();
+    unsigned char *d = (unsigned char *)0x00000000;
+    unsigned int size = 0;
+    while (*d == 0x00) {
+        size++;
+        d++;
+    }
+    char size_str[32];
+    int_to_str(size,size_str);
+    fb_puts(size_str);
+    fb_puts("\n");
+    extern char kernel_start;
+    extern char kernel_end;
+
+    unsigned int start = (unsigned int)&kernel_start;
+    unsigned int end   = (unsigned int)&kernel_end;
+
+    char buf[32];
+
+    int_to_str(start, buf);
+    fb_puts("start=");
+    fb_puts(buf);
+    fb_puts("\n");
+
+    int_to_str(end, buf);
+    fb_puts("end=");
+    fb_puts(buf);
+    fb_puts("\n");
+
+    int_to_str(end - start, buf);
+    fb_puts("size=");
+    fb_puts(buf);
+    fb_puts("\n");
     fb_puts("Welcome to Hydra OS!\n");
     fb_puts("Type 'help' for available commands.\n\n");
     fb_puts("> ");
@@ -152,7 +201,7 @@ void shell_init(void)
  */
 void shell_update(void)
 {
-    char c = keyboard_get_char();
+    char c = keyboard_get_key();
     
     if (c != 0) {
         serial_write("GOT CHAR: ", 10);
