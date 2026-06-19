@@ -76,4 +76,6 @@ int serial_is_transmit_fifo_empty(unsigned int com);
  */
 int serial_write(char *buf, unsigned int len);
 
+int serial_write_hex(unsigned char value, int digits);
+
 #endif /* INCLUDE_SERIAL_H */

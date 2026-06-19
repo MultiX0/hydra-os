@@ -93,3 +93,13 @@ int serial_write(char *buf, unsigned int len)
     }
     return len;
 }
+
+int serial_write_hex(unsigned char value, int digits) {
+    char hex[] = "0123456789ABCDEF";
+    if (digits > 1) {
+        serial_write(&hex[value >> 4], 1);
+    }
+    serial_write(&hex[value & 0x0F], 1);
+
+    return digits;
+}

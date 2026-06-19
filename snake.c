@@ -181,7 +181,7 @@ void init_game(void) {
     draw_centered_text(GAME_HEIGHT / 2 - 1, "Press any key to START");
     
     /* Wait for key press to start */
-    while (keyboard_get_char() == 0) {
+    while (keyboard_get_key() == 0) {
         /* Wait */
     }
     
@@ -319,7 +319,7 @@ void update_game(void) {
 
 /* Process input */
 void process_input(void) {
-    char c = keyboard_get_char();
+    char c = keyboard_get_key();
     
     if (c != 0) {
         switch (c) {
@@ -384,7 +384,7 @@ void snake_game(void) {
             /* Wait for key press */
             char c = 0;
             while (c == 0) {
-                c = keyboard_get_char();
+                c = keyboard_get_key();
             }
             
             if (c == 'q' || c == 'Q') {
